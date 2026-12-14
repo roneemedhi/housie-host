@@ -1,0 +1,10 @@
+{
+  "app": "housie-host",
+  "free": true,
+  "payments": false,
+  "admin": {
+    "emailEnv": "ADMIN_EMAIL",
+    "auth": "server-side salted hash via functions/api/admin.js",
+    "fullAccess": true
+  }
+}

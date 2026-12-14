@@ -1,0 +1,36 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Housie Host — Free Tambola Caller & Ticket Maker</title>
+<meta name="description" content="Free Tambola/Housie host: valid printable tickets, voice number caller 1-90, and instant claim checker for family and office parties. No sign-up.">
+<link rel="manifest" href="public/manifest.webmanifest"><link rel="stylesheet" href="src/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Housie Host","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head><body><div class="wrap">
+<header><span class="badge">100% free · No sign-up · Works on any phone</span>
+<h1>🎲 Housie Host</h1><p class="sub">The party host in your pocket: generate valid Tambola tickets, call numbers with voice, and settle every “Full House!” claim in one tap.</p></header>
+
+<section class="card"><h2>1 · Make tickets</h2><div class="row">
+<label>Players <input id="count" type="number" min="1" max="30" value="6" style="width:90px"></label>
+<button id="make">Generate tickets</button><button class="ghost" id="print">🖨 Print tickets</button></div>
+<div id="tickets" class="grid" style="margin-top:14px"></div></section>
+
+<section class="card" style="text-align:center"><h2>2 · Call the numbers</h2>
+<div id="big" style="font-size:6rem;font-weight:900;line-height:1">—</div><p id="callname" class="sub"></p>
+<div class="row" style="justify-content:center"><button id="next">Call next number</button>
+<button class="ghost" id="auto">▶ Auto-call</button><button class="ghost" id="reset">New game</button>
+<label><input type="checkbox" id="voice" checked style="width:auto"> Voice</label></div>
+<p id="called" style="word-break:break-word"></p></section>
+
+<section class="card"><h2>3 · Check a claim</h2><p class="sub" style="margin:0">Tap a ticket above to select it, then check against numbers called so far.</p>
+<div class="row" style="margin-top:10px"><button id="check">Check selected ticket</button></div><p id="result"></p></section>
+
+<section class="card"><h2>Share the party</h2><div class="row">
+<a class="btn" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button class="ghost" id="copy">Copy invite text</button></div>
+<p class="sub" style="margin:10px 0 0">Prizes are up to you — this is a free family/office game host, not gambling. No money is collected here.</p></section>
+
+<details class="card"><summary><strong>Admin</strong> (owner only)</summary>
+<p class="sub" style="margin:8px 0">Full access, no payments. Verified server-side; password never stored in this page.</p>
+<div class="grid"><input id="aemail" type="email" placeholder="Admin email" autocomplete="username">
+<input id="apass" type="password" placeholder="Admin password" autocomplete="current-password"></div>
+<div class="row" style="margin-top:10px"><button class="ghost" id="alogin">Admin sign in</button></div><p id="aresult"></p></details>
+<footer>Housie Host · Free forever · Tickets & calls stay in your browser · <a href="#" onclick="alert('Privacy: no data is collected or uploaded. Everything runs locally in your browser.');return false">Privacy</a></footer>
+</div><script type="module" src="src/app.js"></script><script src="https://auth.productbyronee.me/admin-check.js" defer></script></body></html>

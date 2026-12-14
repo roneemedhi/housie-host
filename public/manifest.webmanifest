@@ -1,0 +1,8 @@
+{
+  "name": "Housie Host \u2014 Tambola Caller & Ticket Maker",
+  "short_name": "housie-host",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1020",
+  "theme_color": "#ff7a59"
+}

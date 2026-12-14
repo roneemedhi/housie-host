@@ -1,0 +1,12 @@
+{
+  "name": "housie-host",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free Tambola/Housie host: valid tickets, voice caller, claim checker. No sign-up, works offline in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/logic.test.mjs",
+    "start": "npx --yes serve ."
+  }
+}
