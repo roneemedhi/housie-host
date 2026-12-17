@@ -25,12 +25,12 @@
 </svg></div>
 <p class="sub">The party host in your pocket: generate valid Tambola tickets, call numbers with voice, and settle every “Full House!” claim in one tap.</p></header>
 
-<section class="card"><h2>1 · Make tickets</h2><div class="row">
+<section class="im-scene" aria-label="The party-hall drum."><canvas id="imCanvas" aria-hidden="true"></canvas><div class="im-cap"><div><b>The party-hall drum.</b><span>Balls tumble with real physics. Stir them, then call the next number.</span></div><div class="im-hint">Drag to stir</div></div></section><section class="im-path" aria-label="How it works"><article class="im-step" style="background:#382266"><i>01</i><h3>Make the tickets</h3><p>Valid Tambola tickets for up to 30 players, printable in one tap.</p></article><article class="im-step" style="background:#4a2a6e"><i>02</i><h3>Spin and call</h3><p>The drum tumbles, voice calls each number, the board marks itself.</p></article><article class="im-step" style="background:#2a4a5e"><i>03</i><h3>Settle the claim</h3><p>Early Five to Full House, checked instantly against called numbers.</p></article></section><section class="card" id="tickets-sec"><h2>1 · Make tickets</h2><div class="row">
 <label>Players <input id="count" type="number" min="1" max="30" value="6" style="width:90px"></label>
 <button id="make">Generate tickets</button><button class="ghost" id="print">🖨 Print tickets</button></div>
 <div id="tickets" class="grid" style="margin-top:14px"></div></section>
 
-<section class="card" style="text-align:center"><h2>2 · Call the numbers</h2>
+<section class="card" id="call-sec" style="text-align:center"><h2>2 · Call the numbers</h2>
 <div id="big" style="font-size:6rem;font-weight:900;line-height:1">—</div><p id="callname" class="sub"></p>
 <div class="row" style="justify-content:center"><button id="next">Call next number</button>
 <button class="ghost" id="auto">▶ Auto-call</button><button class="ghost" id="reset">New game</button>
@@ -52,4 +52,4 @@
 <div class="row" style="margin-top:10px"><button class="ghost" id="alogin">Admin sign in</button></div><p id="aresult"></p></details>
 <footer>Housie Host · Free forever · Tickets & calls stay in your browser · <a href="#" onclick="alert('Privacy: no data is collected or uploaded. Everything runs locally in your browser.');return false">Privacy</a></footer>
 </div><script type="module" src="src/app.js"></script><script src="https://auth.productbyronee.me/admin-check.js" defer></script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
-</body></html>
+<nav class="im-nav" aria-label="Quick navigation"><a href="#imCanvas">Drum</a><a href="#tickets-sec">Tickets</a><a class="im-cta" href="#call-sec">Call numbers →</a></nav></body></html>

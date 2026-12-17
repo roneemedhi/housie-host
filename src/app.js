@@ -28,3 +28,5 @@ $("alogin").onclick=async()=>{try{const r=await fetch("/api/admin",{method:"POST
  const d=await r.json();$("aresult").textContent=d.ok?"✅ Admin signed in — full access.":d.setupRequired?"Admin setup required on server (env vars not set yet).":"Invalid admin credentials.";}
  catch{$("aresult").textContent="Admin setup required on server (local preview has no server function)."}};
 $("make").click();
+
+import "./scene.js";
