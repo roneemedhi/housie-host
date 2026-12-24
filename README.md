@@ -1,7 +1,7 @@
 # Housie Host — Tambola Caller & Ticket Maker
 
-**Live Production App:** https://housie.productbyronee.me
-**Full Executive Portfolio:** https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://housie.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 Free Tambola/Housie host: valid tickets, voice caller, claim checker. No sign-up, works offline in the browser.
 
