@@ -1,0 +1,81 @@
+name: Auto-label pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      # Deliberately no actions/checkout: never check out or run
+      # untrusted pull request code in a pull_request_target workflow.
+      - name: Apply labels from author, title and changed paths
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const title = (pr.title || '').toLowerCase();
+            const author = (pr.user && pr.user.login) || '';
+            const labels = new Set();
+            const add = (...names) => names.forEach((name) => labels.add(name));
+
+            if (author === 'dependabot[bot]' || title.startsWith('chore(deps') || /\bbump\b/.test(title)) {
+              add('dependencies', 'maintenance');
+            }
+            if (/^(fix|bugfix)(\(|:)/.test(title) || /\bbug\b/.test(title)) add('bug');
+            if (/^(feat|feature)(\(|:)/.test(title) || /\benhancement\b/.test(title)) add('enhancement');
+            if (/^docs?(\(|:)/.test(title)) add('documentation');
+            if (/^tests?(\(|:)/.test(title)) add('tests');
+            if (/^(chore|refactor|ci|build)(\(|:)/.test(title)) add('maintenance');
+            if (/security|vulnerab|\bcve-\d/.test(title)) add('security');
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pr.number, per_page: 100,
+            });
+            for (const file of files) {
+              const path = file.filename.toLowerCase();
+              if (path.startsWith('.github/workflows/')) add('github-actions', 'maintenance');
+              if (path === '.github/dependabot.yml' || /(^|\/)(package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock)$/.test(path)) {
+                add('dependencies', 'maintenance');
+              }
+              if (/\.md$/.test(path) || path.startsWith('docs/')) add('documentation');
+              if (/(^|\/)(tests?|__tests__|spec)(\/|$)/.test(path) || /\.(test|spec)\.[^.]+$/.test(path)) add('tests');
+              if (/\.(js|mjs|cjs|ts|tsx|jsx)$/.test(path)) add('javascript');
+              if (/\.py$/.test(path)) add('python');
+              if (/(^|\/)(security\.md|\.env\.example)$/.test(path) || /(^|\/)(auth|security)(\/|[-_.])/.test(path)) add('security');
+            }
+
+            if (labels.size === 0) {
+              core.info('No labels matched this pull request.');
+              return;
+            }
+
+            const colours = {
+              dependencies: '0366d6', maintenance: '6a737d', documentation: '0075ca',
+              bug: 'd73a4a', enhancement: 'a2eeef', tests: '0e8a16',
+              security: 'b60205', 'github-actions': '2088ff',
+              javascript: 'f1e05a', python: '3572a5',
+            };
+            for (const name of labels) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                await github.rest.issues.createLabel({
+                  owner, repo, name, color: colours[name] || 'ededed',
+                  description: 'Applied automatically by the auto-label workflow',
+                });
+              }
+            }
+            await github.rest.issues.addLabels({
+              owner, repo, issue_number: pr.number, labels: [...labels],
+            });
+            core.info(`Applied labels: ${[...labels].join(', ')}`);
