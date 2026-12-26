@@ -22,3 +22,14 @@ Everything runs in the browser. No personal data is collected, uploaded or sold.
 
 ## Licence
 MIT — see `LICENSE`.
+
+
+## Examples
+
+- Generate valid Tambola/Housie tickets for players before a game.
+- Use the voice caller to call numbers during the game.
+- Check a player's claim against the numbers called so far.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) before opening an issue or pull request. Questions and feature ideas belong in Discussions; bugs belong in Issues with steps to reproduce.
