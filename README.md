@@ -9,6 +9,8 @@ Running a family or office Housie game usually means printing tickets, finding a
 
 ![Housie Host home screen with a dice, numbered balls 7, 42 and 90, a sample Tambola ticket, and the line, generate valid Tambola tickets, call numbers with voice, and settle every Full House claim in one tap](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Who it is for
 
 Anyone hosting a Tambola or Housie game for family, friends or an office party, especially on a phone with no printer or caller to hand.
