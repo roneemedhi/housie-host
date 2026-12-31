@@ -1,0 +1,17 @@
+import assert from "node:assert";
+import { clampNumber, sanitizePlayers, sanitizeCalled, checkClaims } from "../src/logic.js";
+assert.equal(clampNumber(2000000), 1000000);
+assert.equal(clampNumber(-5), 0);
+assert.equal(clampNumber("abc"), 0);
+assert.equal(clampNumber(Infinity), 0);
+assert.deepEqual(sanitizePlayers("6"), { value: 6, note: null });
+assert.equal(sanitizePlayers("1000000").value, 30);
+assert.match(sanitizePlayers("1000000").note, /limited to 30/);
+assert.equal(sanitizePlayers("-3").value, 1);
+assert.equal(sanitizePlayers("").value, 6);
+assert.match(sanitizePlayers("").note, /not a number/);
+assert.deepEqual(sanitizeCalled([5, 5, 0, 91, "7", NaN, 1000000]), [5, 7]);
+assert.deepEqual(sanitizeCalled("nope"), []);
+const c = checkClaims(null, [1, 2, 999999]);
+assert.equal(c.marked, 0); assert.equal(c.fullHouse, false);
+console.log("housie-host edge tests passed");
